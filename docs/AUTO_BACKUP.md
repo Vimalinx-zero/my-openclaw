@@ -135,7 +135,7 @@ chmod +x /path/to/source-repo/.git/hooks/post-commit
 ```bash
 # 方法1：使用 Personal Access Token
 cd /path/to/repo
-git remote set-url origin https://YOUR_TOKEN@github.com/YOUR_USER/YOUR_REPO.git
+git remote set-url origin https://github.com/YOUR_USER/YOUR_REPO.git
 
 # 方法2：使用 SSH
 git remote set-url origin git@github.com:YOUR_USER/YOUR_REPO.git

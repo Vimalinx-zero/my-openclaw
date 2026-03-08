@@ -18,8 +18,8 @@
 ```bash
 cd /path/to/repo
 
-# 使用 token 推送
-git push https://YOUR_TOKEN@github.com/YOUR_USER/YOUR_REPO.git main
+# 使用 HTTPS 推送（按提示输入用户名 / Token）
+git push https://github.com/YOUR_USER/YOUR_REPO.git main
 ```
 
 ### 方法2：配置 SSH Key
@@ -31,7 +31,7 @@ ls ~/.ssh/id_*.pub
 
 2. **如果没有，创建新的 SSH Key**
 ```bash
-ssh-keygen -t ed25519 -C "your_email@example.com"
+ssh-keygen -t ed25519 -C "git-key-comment"
 ```
 
 3. **添加到 GitHub**

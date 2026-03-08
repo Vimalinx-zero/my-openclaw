@@ -21,7 +21,7 @@ echo "🔍 扫描疑似敏感信息..."
 
 PATTERN='(sk-[A-Za-z0-9_-]{10,}|gho_[A-Za-z0-9_]{10,}|https?://[0-9]{1,3}(\.[0-9]{1,3}){3}(:[0-9]+)?|/home/[A-Za-z0-9._-]+|YOUR_TOKEN@github\.com|七叶怀瑾|VimalinxG16|cli_[a-z0-9]{8,})'
 
-if rg -n --hidden -S -g '!/.git' -e "$PATTERN" .; then
+if rg -n --hidden -S -g '!/.git' -g '!scripts/backup.sh' -e "$PATTERN" .; then
   echo
   echo "❌ 发现疑似敏感信息，请先处理后再提交。"
   exit 1
