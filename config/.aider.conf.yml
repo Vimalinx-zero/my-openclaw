@@ -1,0 +1,35 @@
+# Aider 脱敏模板配置
+# 更新时间: 2026-03-08
+
+# ===== OpenAI 兼容接口 =====
+openai-api-base: https://api.example.com/v1
+openai-api-key: YOUR_OPENAI_API_KEY_HERE
+
+# 默认模型
+model: provider/default-model
+
+# 模型别名（按用途分类）
+alias:
+  code: provider/code-model
+  backend: provider/backend-model
+  doc: provider/doc-model
+  frontend: provider/frontend-model
+  reasoning: provider/reasoning-model
+  quick: provider/quick-model
+  multimodal: provider/multimodal-model
+  general: provider/fallback-model
+
+# Git 自动提交
+git: true
+auto-commits: true
+commit-prompt: "Template update: {message}"
+
+# 界面
+dark-mode: true
+
+# 性能
+map-tokens: 2048
+cache-prompts: false
+
+# 调试
+show-model-warnings: false

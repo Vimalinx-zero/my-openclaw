@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "lastTouchedVersion": "template",
+    "lastTouchedAt": "2026-03-08T00:00:00.000Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-08T00:00:00.000Z",
+    "lastRunVersion": "template",
+    "lastRunCommand": "configure",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "provider-a:default": {
+        "provider": "provider-a",
+        "mode": "api_key"
+      },
+      "provider-b:default": {
+        "provider": "provider-b",
+        "mode": "oauth"
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "provider-a": {
+        "baseUrl": "https://api.example.com/openai/v1",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "primary-model",
+            "name": "Primary Model",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "lightweight-model",
+            "name": "Lightweight Model",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 32768
+          }
+        ]
+      },
+      "provider-b": {
+        "baseUrl": "https://api.example.com/anthropic",
+        "apiKey": "YOUR_PROVIDER_B_API_KEY_HERE",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "coding-model",
+            "name": "Coding Model",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "provider-c": {
+        "baseUrl": "https://api.example.com/compatible/v1",
+        "apiKey": "YOUR_PROVIDER_C_API_KEY_HERE",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "long-context-model",
+            "name": "Long Context Model",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "provider-a/primary-model",
+        "fallbacks": [
+          "provider-c/long-context-model",
+          "provider-a/lightweight-model"
+        ]
+      },
+      "models": {
+        "provider-a/primary-model": {},
+        "provider-a/lightweight-model": {}
+      },
+      "workspace": "/path/to/openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "timeoutSeconds": 1200,
+      "subagents": {
+        "maxConcurrent": 15,
+        "maxChildrenPerAgent": 15,
+        "maxSpawnDepth": 3
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true
+      },
+      {
+        "id": "notification-bot",
+        "name": "Notification Bot"
+      }
+    ]
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "enabled": false,
+        "apiKey": "YOUR_SEARCH_API_KEY_HERE"
+      },
+      "fetch": {
+        "enabled": true
+      }
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "feishu",
+        "accountId": "*"
+      }
+    }
+  ],
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": false,
+      "dmPolicy": "pairing",
+      "botToken": "YOUR_BOT_TOKEN_HERE",
+      "groupPolicy": "allowlist",
+      "streaming": "partial"
+    },
+    "custom-channel": {
+      "enabled": false,
+      "baseUrl": "https://gateway.example.com",
+      "token": "YOUR_CHANNEL_TOKEN_HERE",
+      "userId": "YOUR_USER_ID_HERE",
+      "inboundMode": "poll",
+      "dmPolicy": "open",
+      "allowFrom": [
+        "*"
+      ]
+    },
+    "feishu": {
+      "enabled": false,
+      "appId": "YOUR_APP_ID_HERE",
+      "appSecret": "YOUR_APP_SECRET_HERE",
+      "domain": "feishu",
+      "connectionMode": "websocket",
+      "dmPolicy": "open",
+      "groupPolicy": "open",
+      "requireMention": true,
+      "allowFrom": [
+        "*"
+      ]
+    },
+    "wecom": {
+      "enabled": false,
+      "corpId": "YOUR_CORP_ID_HERE",
+      "corpSecret": "YOUR_CORP_SECRET_HERE",
+      "agentId": 1000001,
+      "callbackToken": "YOUR_CALLBACK_TOKEN_HERE",
+      "callbackAesKey": "YOUR_CALLBACK_AES_KEY_HERE",
+      "webhookPath": "/wecom/callback"
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "YOUR_GATEWAY_TOKEN_HERE"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "calendar.add",
+        "contacts.add",
+        "reminders.add"
+      ]
+    }
+  },
+  "plugins": {
+    "load": {
+      "paths": []
+    },
+    "entries": {
+      "custom-channel": {
+        "enabled": false
+      },
+      "feishu": {
+        "enabled": true
+      },
+      "provider-b-auth": {
+        "enabled": false
+      },
+      "provider-c-auth": {
+        "enabled": false
+      },
+      "telegram": {
+        "enabled": true
+      },
+      "wecom": {
+        "enabled": true
+      }
+    }
+  }
+}

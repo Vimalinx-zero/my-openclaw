@@ -1,0 +1,44 @@
+# 敏感信息
+secrets/
+*.key
+*.pem
+.env
+.env.*
+
+# API Keys（敏感）
+api-keys.txt
+
+# 临时文件
+*.tmp
+*.log
+*.swp
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node modules
+node_modules/
+
+# 备份文件
+*.backup
+
+# 具体数据和记忆（不上传）
+workspace/MEMORY.md
+workspace/ERRORS.md
+workspace/memory/
+workspace/specs/*/requirements.md
+workspace/specs/*/design.md
+workspace/specs/*/tasks.md
+workspace/specs/*/progress.md
+
+# 具体项目模板（不上传）
+workspace/subagent-templates/*.md
+
+# API Keys 和密钥（绝对不上传）
+*-secret.md
